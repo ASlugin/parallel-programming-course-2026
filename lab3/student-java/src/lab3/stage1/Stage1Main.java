@@ -102,15 +102,15 @@ public class Stage1Main {
                 writer.flush();
                 if (printThreadStatistics && implementation.equals("threads")) {
                     for (ThreadRouteSearch.ThreadStatistics statistics : threadSearch.threadStatistics()) {
-                        System.err.printf("Q%d thread=%d firstFlights=%d routes=%d ms=%.3f%n",
-                            i + 1, statistics.threadNumber(), statistics.firstFlights(),
+                        System.err.printf("Q%d thread=%d processedFlightCount=%d routes=%d ms=%.3f%n",
+                            i + 1, statistics.threadNumber(), statistics.processedFlightCount(),
                             statistics.routes(), statistics.milliseconds());
                     }
                 }
                 if (printThreadStatistics && implementation.equals("forkjoin")) {
                     for (ForkJoinRouteSearch.ThreadStatistics statistics : forkJoinSearch.threadStatistics()) {
-                        System.err.printf("Q%d thread=%s firstFlights=%d routes=%d ms=%.3f%n",
-                            i + 1, statistics.threadName(), statistics.firstFlights(),
+                        System.err.printf("Q%d thread=%s processedFlightCount=%d routes=%d ms=%.3f%n",
+                            i + 1, statistics.threadName(), statistics.processedFlightCount(),
                             statistics.routes(), statistics.milliseconds());
                     }
                 }

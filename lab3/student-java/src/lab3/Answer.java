@@ -37,7 +37,9 @@ public record Answer(List<RouteResult> routes, List<Integer> top) {
     }
 
     public boolean partial() {
-        for (RouteResult r : routes) if (r.status() == Status.UNPRICED) return true;
+        for (RouteResult r : routes)
+            if (r.status() == Status.UNPRICED)
+                return true;
         return false;
     }
 }
