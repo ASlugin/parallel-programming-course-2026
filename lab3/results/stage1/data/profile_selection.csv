@@ -1,0 +1,3 @@
+role,experiment,implementation,query,threads,threshold,run,milliseconds,median_ms
+Простая версия: обычные потоки,scaling,threads,Q6,22,0,1,1529.0113,1529.0113
+"Самая быстрая при P: Fork/Join, порог 1",threshold,forkjoin,Q6,22,1,5,1467.1295,1467.1295
