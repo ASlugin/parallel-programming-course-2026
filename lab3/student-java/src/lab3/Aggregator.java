@@ -10,8 +10,11 @@ import java.util.concurrent.CompletableFuture;
  * <p>An implementation must have a public constructor taking {@link Kit}.
  */
 public interface Aggregator extends AutoCloseable {
+
     CompletableFuture<Answer> search(Search s);
 
     /** Called once after the run; stop your threads here. */
-    @Override default void close() throws Exception {}
+    @Override
+    default void close() throws Exception {}
+
 }

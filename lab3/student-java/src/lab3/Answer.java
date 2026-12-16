@@ -14,11 +14,24 @@ import java.util.List;
  * </ul>
  * Build it with {@link #of}, which also computes the top.
  */
-public record Answer(List<RouteResult> routes, List<Integer> top) {
-    public enum Status { PRICED, NO_SEATS, UNPRICED }
+public record Answer(
+    List<RouteResult> routes,
+    List<Integer> top
+) {
+    public enum Status {
+        PRICED,
+        NO_SEATS,
+        UNPRICED
+    }
 
-    public record RouteResult(Status status, int price) {
-        public static RouteResult priced(int price) { return new RouteResult(Status.PRICED, price); }
+    public record RouteResult(
+        Status status,
+        int price
+    ) {
+        public static RouteResult priced(int price) {
+            return new RouteResult(Status.PRICED, price);
+        }
+
         public static final RouteResult NO_SEATS = new RouteResult(Status.NO_SEATS, 0);
         public static final RouteResult UNPRICED = new RouteResult(Status.UNPRICED, 0);
     }

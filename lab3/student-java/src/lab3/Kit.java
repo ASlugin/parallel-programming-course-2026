@@ -14,11 +14,17 @@ import java.util.Map;
  * @param limits   max unanswered requests per airline, from airlines.conf
  * @param options  {@code --opt key=value} from the command line, e.g. pool size
  */
-public record Kit(AirlineClient client, Schedule schedule, Map<String, Integer> limits, Map<String, String> options) {
+public record Kit(
+    AirlineClient client,
+    Schedule schedule,
+    Map<String, Integer> limits,
+    Map<String, String> options
+) {
 
     public int limit(String airline) {
         Integer l = limits.get(airline);
-        if (l == null) throw new IllegalArgumentException("unknown airline " + airline);
+        if (l == null)
+            throw new IllegalArgumentException("unknown airline " + airline);
         return l;
     }
 

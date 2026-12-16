@@ -18,15 +18,19 @@ import java.util.concurrent.atomic.AtomicLong;
  * neither answered nor cancelled when the search is done is an <b>orphan</b>.
  */
 public final class AirlineClient implements AutoCloseable {
+
     private final Connection[] conns;
 
     public AirlineClient(String host, int port, int connections) throws IOException {
         conns = new Connection[connections];
-        for (int i = 0; i < connections; i++) conns[i] = new Connection(host, port, i);
+        for (int i = 0; i < connections; i++)
+            conns[i] = new Connection(host, port, i);
     }
 
     /** localhost:7700, 8 connections. */
-    public AirlineClient() throws IOException { this("127.0.0.1", 7700, 8); }
+    public AirlineClient() throws IOException {
+        this("127.0.0.1", 7700, 8);
+    }
 
     /**
      * Blocking request. Returns the answer, or {@link PriceResult#TIMEOUT} if none came within {@code timeout};
@@ -54,7 +58,9 @@ public final class AirlineClient implements AutoCloseable {
      * complete the future object only: the airline keeps working on the request, it still counts against the
      * airline's limit, and it becomes an orphan if the search is done before the airline answers.
      */
-    public PriceCall getAsync(PriceKey key, long searchId) { return start(key, searchId); }
+    public PriceCall getAsync(PriceKey key, long searchId) {
+        return start(key, searchId);
+    }
 
     private Call start(PriceKey key, long searchId) {
         // One airline always uses the same connection: a CANCEL then reaches the mock before any later request
@@ -63,21 +69,32 @@ public final class AirlineClient implements AutoCloseable {
         return conn.send(key, searchId);
     }
 
-    @Override public void close() {
-        for (Connection c : conns) c.close();
+    @Override
+    public void close() {
+        for (Connection c : conns)
+            c.close();
     }
 
     private static final class Call implements PriceCall {
+
         final Connection conn;
         final long reqId;
         final CompletableFuture<PriceResult> future = new CompletableFuture<>();
 
-        Call(Connection conn, long reqId) { this.conn = conn; this.reqId = reqId; }
+        Call(Connection conn, long reqId) {
+            this.conn = conn;
+            this.reqId = reqId;
+        }
 
-        @Override public CompletableFuture<PriceResult> future() { return future; }
+        @Override
+        public CompletableFuture<PriceResult> future() {
+            return future;
+        }
 
-        @Override public boolean cancel() {
-            if (conn.calls.remove(reqId) == null) return false;   // already answered
+        @Override
+        public boolean cancel() {
+            if (conn.calls.remove(reqId) == null)
+                return false;   // already answered
             conn.write("CANCEL " + reqId);
             future.completeExceptionally(new CancellationException("request " + reqId + " cancelled"));
             return true;
@@ -85,6 +102,7 @@ public final class AirlineClient implements AutoCloseable {
     }
 
     private static final class Connection {
+
         final Socket sock;
         final Writer out;
         final ConcurrentHashMap<Long, Call> calls = new ConcurrentHashMap<>();
@@ -158,7 +176,9 @@ public final class AirlineClient implements AutoCloseable {
         }
 
         void close() {
-            try { sock.close(); } catch (IOException ignored) {}
+            try {
+                sock.close();
+            } catch (IOException ignored) {}
         }
     }
 }

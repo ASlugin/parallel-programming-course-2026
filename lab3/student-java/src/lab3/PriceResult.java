@@ -11,14 +11,21 @@ package lab3;
  * </ul>
  */
 public final class PriceResult {
-    public enum Kind { OK, ERR, LIMIT, TIMEOUT }
+
+    public enum Kind {
+        OK,
+        ERR,
+        LIMIT,
+        TIMEOUT
+    }
 
     public static final PriceResult ERR = new PriceResult(Kind.ERR, new int[0], new int[0]);
     public static final PriceResult LIMIT = new PriceResult(Kind.LIMIT, new int[0], new int[0]);
     public static final PriceResult TIMEOUT = new PriceResult(Kind.TIMEOUT, new int[0], new int[0]);
 
     private final Kind kind;
-    private final int[] flightIds, prices;
+    private final int[] flightIds;
+    private final int[] prices;
 
     PriceResult(Kind kind, int[] flightIds, int[] prices) {
         this.kind = kind;
@@ -26,17 +33,37 @@ public final class PriceResult {
         this.prices = prices;
     }
 
-    public Kind kind() { return kind; }
-    public boolean ok() { return kind == Kind.OK; }
-    public int size() { return flightIds.length; }
-    public int flightId(int i) { return flightIds[i]; }
-    public int price(int i) { return prices[i]; }
+    public Kind kind() {
+        return kind;
+    }
+
+    public boolean ok() {
+        return kind == Kind.OK;
+    }
+
+    public int size() {
+        return flightIds.length;
+    }
+
+    public int flightId(int i) {
+        return flightIds[i];
+    }
+
+    public int price(int i) {
+        return prices[i];
+    }
 
     /** @return live price of the flight, or -1 if it is not in the answer (no seats). Only meaningful for OK. */
     public int priceOf(int flightId) {
-        for (int i = 0; i < flightIds.length; i++) if (flightIds[i] == flightId) return prices[i];
+        for (int i = 0; i < flightIds.length; i++)
+            if (flightIds[i] == flightId)
+                return prices[i];
         return -1;
     }
 
-    @Override public String toString() { return kind == Kind.OK ? "OK(" + flightIds.length + " flights)" : kind.name(); }
+    @Override
+    public String toString() {
+        return kind == Kind.OK ? "OK(" + flightIds.length + " flights)"
+            : kind.name();
+    }
 }

@@ -14,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
  * unanswered when the search is done.
  */
 public interface PriceCall {
+
     CompletableFuture<PriceResult> future();
 
     /**
