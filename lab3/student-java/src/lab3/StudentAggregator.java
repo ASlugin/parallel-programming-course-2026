@@ -20,7 +20,8 @@ public abstract class StudentAggregator implements Aggregator {
     static Set<PriceKey> priceKeys(Search search) {
         Set<PriceKey> keys = new LinkedHashSet<>();
         for (Search.Route route : search.routes())
-            for (Flight flight : route.flights()) keys.add(flight.priceKey());
+            for (Flight flight : route.flights())
+                keys.add(flight.priceKey());
         return keys;
     }
 
