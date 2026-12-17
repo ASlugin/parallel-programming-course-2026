@@ -1,3 +1,5 @@
 data/schedule.bin
 student-java/out/
 student-cpp/out/
+.venv-stage1/
+__pycache__/
